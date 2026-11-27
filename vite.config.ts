@@ -35,8 +35,9 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         // Everything needed to read offline is precached; the 25 MB of PDFs are cached on first download.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // The explorer's h5wasm worker (~5 MB) and sample are cached on first use, not for everyone.
-        globIgnores: ['pdf/**', 'data/**', 'assets/granule-worker-*.js'],
+        // The explorer's h5wasm worker (~5 MB), sample, PDFs and APK are not precached for everyone.
+        globIgnores: ['pdf/**', 'apk/**', 'data/**', 'assets/granule-worker-*.js'],
+        navigateFallbackDenylist: [/\/pdf\/.*\.pdf$/, /\/apk\/.*\.apk$/],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {

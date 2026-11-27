@@ -4,7 +4,7 @@ The interactive React edition of _Rain from Orbit_, an illustrated guide to the 
 
 **Live app: <https://bapallinaveen60.github.io/rain-from-orbit/>**
 
-There is also an Android app in [`android/`](android/README.md) that bundles the same book for offline reading.
+There is also an Android app in [`android/`](android/README.md) that bundles the same book for offline reading (and is linked for download from the web app as `public/apk/RainFromOrbit.apk`).
 
 The original single-file book lives in `../web/` and is the reference this app is checked against.
 See `../web/IMPLEMENTATION_PLAN.md` for the full plan.

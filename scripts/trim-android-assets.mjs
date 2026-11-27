@@ -7,4 +7,6 @@ const www = fileURLToPath(new URL('../android/app/src/main/assets/www/', import.
 for (const f of ['pdf/Rain-from-Orbit-A5.pdf', 'pdf/Rain-from-Orbit-A5-pocket.pdf']) {
   rmSync(www + f, { force: true })
 }
+// Never bundle the downloadable APK inside the Android app itself.
+rmSync(www + 'apk', { recursive: true, force: true })
 console.log('trimmed', www)

@@ -57,8 +57,10 @@ npm run build:android
 ```
 
 `build:android` builds with `--mode android` (no service worker, since the APK already holds
-every file) straight into `android/app/src/main/assets/www`, and drops the two A5 PDFs the book never
-links to. Bump `versionCode` and `versionName` in `app/build.gradle` before sharing an update.
+every file) straight into `android/app/src/main/assets/www`, and drops the two A5 PDFs and the
+downloadable APK so the app doesn't bundle itself. Bump `versionCode` and `versionName` in
+`app/build.gradle` before sharing an update, and copy the updated APK to
+`../public/apk/RainFromOrbit.apk` so the website serves the new build.
 
 ## How it works
 

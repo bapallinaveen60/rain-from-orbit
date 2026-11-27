@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { chapters, nextLoc, pathOf, prevLoc, type Loc } from '../../content/chapters'
 import { useSettings } from '../../store/settings'
-import { PDF } from './ChapterRail'
+import { DownloadLinks } from './ChapterRail'
 
 export function Pager({ loc }: { loc: Loc }) {
   const story = useSettings((s) => s.mode) === 'story'
@@ -33,9 +33,7 @@ export function Pager({ loc }: { loc: Loc }) {
         <Link to="/notes">Notes</Link>
         <Link to="/glossary">Glossary</Link>
         <Link to="/review">Review missed questions</Link>
-        <a href={PDF} download>
-          PDF edition
-        </a>
+        <DownloadLinks />
       </nav>
     </div>
   )

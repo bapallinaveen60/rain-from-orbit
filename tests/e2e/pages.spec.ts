@@ -34,6 +34,20 @@ test('old #c3p2 links redirect to the new route', async ({ page }) => {
   await expect(page).toHaveURL(/#\/ch\/3\/2$/)
 })
 
+test('PDF and Android APK download links resolve', async ({ page }) => {
+  await page.goto('/#/ch/1/1')
+  const foot = page.locator('nav.book-foot')
+  for (const label of ['PDF edition', 'Android app (APK)']) {
+    const link = foot.getByRole('link', { name: label })
+    await expect(link).toHaveAttribute('download', '')
+    const href = await link.getAttribute('href')
+    expect(href).toBeTruthy()
+    const res = await page.request.head(href!)
+    expect(res.status()).toBe(200)
+    expect(res.headers()['content-type'] ?? '').not.toContain('text/html')
+  }
+})
+
 test('the granule explorer opens the bundled sample', async ({ page }) => {
   await page.goto('/#/explore')
   await page.getByRole('button', { name: 'Try the sample' }).click()

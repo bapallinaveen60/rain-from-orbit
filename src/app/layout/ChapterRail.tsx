@@ -5,6 +5,23 @@ import { useSettings } from '../../store/settings'
 import { useUi } from '../../store/ui'
 
 export const PDF = `${import.meta.env.BASE_URL}pdf/Rain-from-Orbit.pdf`
+export const APK = `${import.meta.env.BASE_URL}apk/RainFromOrbit.apk`
+
+/** Shared offline edition links rendered in the sidebar rail and page footer. */
+export function DownloadLinks() {
+  return (
+    <>
+      <a href={PDF} download>
+        PDF edition
+      </a>
+      {import.meta.env.MODE !== 'android' && (
+        <a href={APK} download>
+          Android app (APK)
+        </a>
+      )}
+    </>
+  )
+}
 
 export function ChapterRail({ current }: { current: number }) {
   const seen = useProgress((s) => s.seen)
@@ -47,9 +64,7 @@ export function ChapterRail({ current }: { current: number }) {
         <Link to="/explore">Granule explorer</Link>
         <Link to="/glossary">Glossary</Link>
         <Link to="/review">Review</Link>
-        <a href={PDF} download>
-          PDF edition
-        </a>
+        <DownloadLinks />
       </div>
       <div className="rail-foot">
         <span className="tiny" title="Chapters started">
